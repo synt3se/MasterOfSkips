@@ -1,0 +1,32 @@
+{
+  "profiles": {
+    "local": {
+      "commandName": "Project",
+      "environmentVariables": { "SKIPS_PROFILE": "local" }
+    },
+    "db": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "SKIPS_PROFILE": "db",
+        "SKIPS_DB": "Host=127.0.0.1;Port=15432;Username=student;Password=local-demo;Database=skips_channel"
+      }
+    },
+    "network": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "SKIPS_PROFILE": "network",
+        "SKIPS_DB": "Host=127.0.0.1;Port=15432;Username=student;Password=local-demo;Database=skips_channel",
+        "SKIPS_HISTORY": "http://127.0.0.1:5180/"
+      }
+    },
+    "queue": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "SKIPS_PROFILE": "queue",
+        "SKIPS_DB": "Host=127.0.0.1;Port=15432;Username=student;Password=local-demo;Database=skips_channel",
+        "SKIPS_HISTORY": "http://127.0.0.1:5180/",
+        "SKIPS_BROKER": "amqp://guest:guest@127.0.0.1:55672/"
+      }
+    }
+  }
+}

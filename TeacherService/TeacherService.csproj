@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <RootNamespace>MasterOfSkips.TeacherService</RootNamespace>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+    <ItemGroup>
+        <Using Include="MasterOfSkips.Domain" />
+        <ProjectReference Include="../Messaging/Messaging.csproj" />
+        <ProjectReference Include="../Domain/Domain.csproj" />
+        <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.13" />
+    </ItemGroup>
+</Project>

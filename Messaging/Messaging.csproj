@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <RootNamespace>MasterOfSkips.Messaging</RootNamespace>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+    <ItemGroup>
+        <Using Include="MasterOfSkips.Domain" />
+        <ProjectReference Include="../Domain/Domain.csproj" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+**
+!Contracts/
+!Domain/
+!Messaging/
+!Storage/
+!TeacherService/
+!HistoryService/
+**/bin/
+**/obj/
+**/.idea/
+**/*.user
+**/*.bak

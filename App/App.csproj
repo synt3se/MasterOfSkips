@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <RootNamespace>MasterOfSkips.App</RootNamespace>
+        <TargetFramework>net10.0</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Using Include="MasterOfSkips.Domain" />
+        <Using Include="MasterOfSkips.Messaging" />
+        <Using Include="MasterOfSkips.Storage" />
+        <Using Include="Microsoft.Extensions.DependencyInjection" />
+        <Using Include="Microsoft.Extensions.Hosting" />
+        <Using Include="System.Net.Http.Json" />
+        <ProjectReference Include="../Domain/Domain.csproj" />
+        <ProjectReference Include="../Storage/Storage.csproj" />
+        <ProjectReference Include="../Messaging/Messaging.csproj" />
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+        <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.13" />
+        <InternalsVisibleTo Include="Integration.Tests" />
+    </ItemGroup>
+
+</Project>
