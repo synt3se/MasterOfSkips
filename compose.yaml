@@ -1,0 +1,97 @@
+name: master-of-skips-labs
+
+# Все серверы используют один образ. Порты 5180–5186 для игры, 5280–5286 для тестов.
+x-server-env: &server-env
+  SKIPS_DB: Host=db;Database=${SKIPS_DATABASE:-skips_channel};Username=student;Password=local-demo
+  ASPNETCORE_HTTP_PORTS: "8080;8081"
+  SKIPS_INTERNAL_PORT: "8081"
+
+x-teacher: &teacher
+  image: ${SKIPS_IMAGE:-skips-servers:channel}
+  pull_policy: never
+  command: ["teacher/TeacherService.dll"]
+  depends_on:
+    history:
+      condition: service_healthy
+
+x-teacher-env: &teacher-env
+  SKIPS_HISTORY: http://history:8081/
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: skips
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: local-demo
+    ports:
+      - "127.0.0.1:${SKIPS_DB_PORT:-15432}:5432"
+    volumes:
+      - skips-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "student", "-d", "skips"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  history:
+    build: .
+    image: ${SKIPS_IMAGE:-skips-servers:channel}
+    pull_policy: never
+    command: ["history/HistoryService.dll"]
+    ports: ["127.0.0.1:${SKIPS_PORT_PREFIX:-518}0:8080"]
+    environment: *server-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  calculus:
+    <<: *teacher
+    ports: ["127.0.0.1:${SKIPS_PORT_PREFIX:-518}1:8080"]
+    environment:
+      <<: *teacher-env
+      SKIPS_SUBJECT: Calculus
+
+  linear-algebra:
+    <<: *teacher
+    ports: ["127.0.0.1:${SKIPS_PORT_PREFIX:-518}2:8080"]
+    environment:
+      <<: *teacher-env
+      SKIPS_SUBJECT: LinearAlgebra
+
+  discrete-math:
+    <<: *teacher
+    ports: ["127.0.0.1:${SKIPS_PORT_PREFIX:-518}3:8080"]
+    environment:
+      <<: *teacher-env
+      SKIPS_SUBJECT: DiscreteMath
+
+  programming:
+    <<: *teacher
+    ports: ["127.0.0.1:${SKIPS_PORT_PREFIX:-518}4:8080"]
+    environment:
+      <<: *teacher-env
+      SKIPS_SUBJECT: Programming
+
+  physics:
+    <<: *teacher
+    ports: ["127.0.0.1:${SKIPS_PORT_PREFIX:-518}5:8080"]
+    environment:
+      <<: *teacher-env
+      SKIPS_SUBJECT: Physics
+
+  english:
+    <<: *teacher
+    ports: ["127.0.0.1:${SKIPS_PORT_PREFIX:-518}6:8080"]
+    environment:
+      <<: *teacher-env
+      SKIPS_SUBJECT: English
+
+volumes:
+  skips-data:
+
+# Маленькая отдельная сеть на случай исчерпания автоматического пула Docker.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${SKIPS_SUBNET:-10.217.64.0/28}

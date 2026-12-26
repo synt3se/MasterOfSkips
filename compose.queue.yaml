@@ -1,0 +1,39 @@
+# ЛР6. Студент на хосте получает уведомления через опубликованный порт RabbitMQ.
+x-broker: &broker
+  SKIPS_BROKER: amqp://guest:guest@rabbit:5672/
+  SKIPS_QUEUE: ${SKIPS_QUEUE:-skips-lessons}
+
+volumes:
+  rabbit-data:
+
+services:
+  rabbit:
+    image: rabbitmq:4-alpine
+    ports:
+      - "127.0.0.1:${SKIPS_RABBIT_PORT:-55672}:5672"
+    hostname: rabbit
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  history:
+    environment: *broker
+    depends_on:
+      rabbit:
+        condition: service_healthy
+  calculus:
+    environment: *broker
+  linear-algebra:
+    environment: *broker
+  discrete-math:
+    environment: *broker
+  programming:
+    environment: *broker
+  physics:
+    environment: *broker
+  english:
+    environment: *broker

@@ -1,0 +1,11 @@
+<RunSettings>
+  <RunConfiguration>
+    <EnvironmentVariables>
+      <SKIPS_DB>Host=127.0.0.1;Port=15432;Username=student;Password=local-demo;Database=skips_channel_tests</SKIPS_DB>
+      <SKIPS_TEST_DB>Host=127.0.0.1;Port=15432;Username=student;Password=local-demo;Database=skips_channel_tests</SKIPS_TEST_DB>
+      <SKIPS_QUEUE>skips-lessons-tests</SKIPS_QUEUE>
+      <SKIPS_HISTORY>http://127.0.0.1:5280/</SKIPS_HISTORY>
+      <SKIPS_TEST_HISTORY>http://127.0.0.1:5280/</SKIPS_TEST_HISTORY>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>
